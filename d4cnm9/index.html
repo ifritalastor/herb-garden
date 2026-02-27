@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重德中藥園 | 草本圖鑑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-light: #3d3d3d;
+            --paper: #f8f5f0;
+            --paper-dark: #e8e4de;
+            --sage: #6b7c5c;
+            --sage-light: #8a9a7a;
+            --terracotta: #a67c52;
+            --gold: #c9a959;
+            --mist: rgba(255,255,255,0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background: var(--paper);
+            color: var(--ink-black);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* 水墨背景效果 */
+        .ink-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20,50 Q40,20 60,50 T100,50' fill='none' stroke='%23000' stroke-width='0.5'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+        /* 導航 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--paper-dark);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--ink-black);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: '❖';
+            color: var(--sage);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-light);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--sage);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 首頁英雄區 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(107,124,92,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 15%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(166,124,82,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .hero h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--sage);
+            margin: 1.5rem auto;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--ink-light);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            font-size: 1rem;
+            color: var(--ink-light);
+            line-height: 2;
+            margin-bottom: 3rem;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* 按鈕樣式 */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--sage);
+            color: white;
+            text-decoration: none;
+            border-radius: 0;
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            border: 1px solid var(--sage);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--sage);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--sage);
+        }
+
+        .btn-outline:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        /* 圖鑑區 */
+        .herb-gallery {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--ink-light);
+            font-size: 0.95rem;
+        }
+
+        /* 搜尋與篩選 */
+        .filter-section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--paper-dark);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--paper-dark);
+            background: var(--paper);
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--sage);
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            padding: 0.5rem 1rem;
+            background: var(--paper);
+            border: 1px solid var(--paper-dark);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .filter-tag:hover,
+        .filter-tag.active {
+            background: var(--sage);
+            color: white;
+            border-color: var(--sage);
+        }
+
+        /* 草藥卡片網格 */
+        .herb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .herb-card {
+            background: white;
+            border: 1px solid var(--paper-dark);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .herb-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--sage);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .herb-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .herb-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .herb-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--paper) 0%, var(--paper-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .herb-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .herb-card:hover .herb-image img {
+            transform: scale(1.05);
+        }
+
+        .herb-image.placeholder,
+        .herb-image .img-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-light);
+            font-size: 0.9rem;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .herb-image .img-placeholder::before {
+            content: '❖';
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .herb-content {
+            padding: 1.5rem;
+        }
+
+        .herb-latin {
+            font-size: 0.8rem;
+            color: var(--sage);
+            font-style: italic;
+            font-family: 'Noto Sans TC', sans-serif;
+            margin-bottom: 0.3rem;
+        }
+
+        .herb-name {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .herb-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .herb-tag {
+            padding: 0.2rem 0.6rem;
+            background: var(--paper);
+            font-size: 0.75rem;
+            color: var(--ink-light);
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .herb-brief {
+            font-size: 0.9rem;
+            color: var(--ink-light);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* 詳情模態框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26,26,26,0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .modal-content {
+            background: var(--paper);
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            animation: modalIn 0.4s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--ink-light);
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        .modal-header {
+            position: relative;
+            min-height: 500px;
+            max-height: 70vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--paper) 0%, var(--paper-dark) 100%);
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+        }
+        }
+
+        .modal-header .placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--paper) 0%, var(--paper-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-light);
+        }
+
+        .modal-title {
+            position: relative;
+            padding: 1.5rem 2rem;
+            background: var(--ink-black);
+            color: white;
+            text-align: center;
+        }
+
+        .modal-title .latin {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-style: italic;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-title h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .info-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .info-section h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--sage);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--paper-dark);
+            letter-spacing: 0.1em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: white;
+            border-left: 3px solid var(--sage);
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--ink-light);
+            margin-bottom: 0.3rem;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .info-item p {
+            font-size: 0.95rem;
+            color: var(--ink-black);
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .info-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--sage);
+            font-size: 0.6rem;
+            top: 0.7rem;
+        }
+
+        .culture-box {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid var(--paper-dark);
+            position: relative;
+        }
+
+        .culture-box::before {
+            display: none;
+        }
+
+        .compound-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .compound-tag {
+            padding: 0.4rem 0.8rem;
+            background: var(--paper);
+            border: 1px solid var(--paper-dark);
+            font-size: 0.85rem;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        /* 化學結構圖 */
+        .structure-section {
+            margin-top: 2rem;
+        }
+
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .structure-item {
+            background: white;
+            border: 1px solid var(--paper-dark);
+            padding: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        }
+
+        .structure-item img {
+            max-width: 100%;
+            height: auto;
+            max-height: 180px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .structure-name {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        /* 頁腳 */
+        footer {
+            background: var(--ink-black);
+            color: var(--paper);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.2em;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+        /* 響應式 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                letter-spacing: 0.15em;
+            }
+
+            .herb-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 0;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 詳細內容摺疊/展開 */
+        .detail-toggle {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            background: var(--paper-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .detail-toggle:hover {
+            background: var(--sage-light);
+            color: white;
+        }
+
+        .toggle-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .toggle-icon {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .toggle-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        .detail-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 1rem;
+        }
+
+        .detail-content.expanded {
+            max-height: 1000px;
+            padding: 1rem;
+            background: var(--paper);
+            margin-top: 0.5rem;
+            border-left: 3px solid var(--sage);
+        }
+
+        .detail-content p {
+            margin: 0;
+            line-height: 1.8;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="ink-bg"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">重德中藥園</a>
+            <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#gallery">草本圖鑑</a></li>
+                <li><a href="#about">關於園區</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>重德中藥園</h1>
+        <p class="hero-subtitle">傳承草本智慧 · 認識中華文化</p>
+        <p class="hero-desc">
+            這裡收錄了五十餘種中草藥植物，從藥用價值到文化典故，<br>
+            帶領你探索每一株草木背後的故事與智慧。
+        </p>
+        <a href="#gallery" class="btn">探索圖鑑</a>
+        <div class="scroll-hint">↓ 向下滾動</div>
+    </section>
+
+    <section class="herb-gallery" id="gallery">
+        <div class="section-header">
+            <h2>草本圖鑑</h2>
+            <p>點擊卡片查看詳細資料</p>
+        </div>
+
+        <div class="filter-section">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜尋草藥名稱、功效或成分...">
+            </div>
+            <div class="filter-tags">
+                <span class="filter-tag active" data-filter="all">全部</span>
+                <span class="filter-tag" data-filter="清熱">清熱類</span>
+                <span class="filter-tag" data-filter="止咳">止咳類</span>
+                <span class="filter-tag" data-filter="活血">活血類</span>
+                <span class="filter-tag" data-filter="藥食同源">藥食同源</span>
+                <span class="filter-tag" data-filter="觀賞">觀賞植物</span>
+            </div>
+        </div>
+
+        <div class="herb-grid" id="herbGrid">
+            <!-- 草藥卡片將由 JavaScript 生成 -->
+        </div>
+    </section>
+
+    <!-- 詳情模態框 -->
+    <div class="modal" id="herbModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalContent">
+                <!-- 內容將由 JavaScript 填充 -->
+            </div>
+        </div>
+    </div>
+
+    <footer id="about">
+        <div class="footer-content">
+            <div class="footer-logo">重德中藥園</div>
+            <p class="footer-desc">
+                傳承中華草本文化，培育健康未來<br>
+                讓每一株草木都成為連結過去與未來的橋樑
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 草藥資料庫
+        const herbs = [
+            {
+                id: 1,
+                name: "貓鬚草",
+                latin: "Orthosiphon aristatus",
+                image: "images/貓鬚草.jpeg",
+                parts: "全草",
+                nature: "甘，淡，微寒",
+                meridian: "歸腎、膀胱經",
+                effects: ["清熱利濕", "利尿消腫", "通淋排石"],
+                compounds: ["迷迭香酸（Rosmarinic acid）", "黃酮類", "多酚類"],
+                science: "迷迭香酸具抗氧化及抗炎活性，與利尿作用相關研究廣泛。",
+                culture: "因花序形似貓鬚而得名，民間常作清熱茶飲用。",
+                tags: ["清熱", "利尿"],
+                mechanismSimple: "迷迭香酸好似『清道夫』，幫腎臟清除多餘鈉離子，增加尿液排出，減少腎結石形成。",
+                mechanismDetail: "迷迭香酸（Rosmarinic acid）係一種多酚類化合物，能夠抑制腎小管對鈉離子（Na⁺）嘅重吸收。根據滲透壓原理，當鈉離子留在腎小管腔內，水分會跟隨排出，形成更多尿液。呢個過程稱為『利鈉利尿』，有助稀釋尿液中嘅礦物質濃度，減少草酸鈣結晶沉積，從而預防腎結石形成。",
+                research: "2014年研究證實：提取物可預防腎結石；東南亞傳統用於治療尿路感染。",
+                caution: "腎功能嚴重不全者慎用；孕婦忌用。"
+            },
+            {
+                id: 2,
+                name: "臭草",
+                latin: "Ruta graveolens",
+                image: "images/臭草.jpeg",
+                parts: "全草",
+                nature: "辛，苦，溫",
+                meridian: "",
+                effects: ["活血通經", "祛風止痛", "驅蟲抗菌"],
+                compounds: ["芸香苷（Rutin）", "揮發油", "呋喃香豆素類"],
+                science: "芸香苷屬黃酮類化合物，具抗氧化及保護血管作用。",
+                culture: "在中國會用來煮綠豆沙。在歐洲民間草藥中被視為辟邪植物，亦常用於宗教儀式。",
+                tags: ["活血", "驅蟲"],
+                mechanismSimple: "芸香苷好似『血管嘅保護膜』，增強血管彈性，減少滲漏。",
+                mechanismDetail: "芸香苷（Rutin）係黃酮類化合物，能夠穩定膠原蛋白同彈性蛋白，增強血管壁嘅結構完整性。佢仲能抑制透明質酸酶嘅活性，減少血管內皮細胞之間嘅間隙，從而減少血漿滲出同水腫形成。此外，芸香苷具有抗氧化作用，能保護血管免受自由基損傷。",
+                research: "歐洲民間草藥長期使用；研究證實具抗氧化及保護血管作用。",
+                caution: "孕婦忌用；光敏感體質者慎用（可能引發皮膚過敏）。"
+            },
+            {
+                id: 3,
+                name: "羅漢松",
+                latin: "Podocarpus macrophyllus",
+                image: "images/羅漢松.jpeg",
+                parts: "葉、種子",
+                nature: "苦，平",
+                meridian: "（中醫應用較少，屬民間草藥記載）",
+                effects: ["止咳平喘", "消腫止痛", "殺蟲解毒"],
+                compounds: ["雙萜類（Diterpenes）", "黃酮類化合物"],
+                science: "雙萜類成分具抗炎及細胞毒活性之研究價值。",
+                culture: "常作庭園與盆景樹種，象徵長壽與守護。",
+                tags: ["止咳", "觀賞"],
+                mechanismSimple: "雙萜類成分好似『炎症嘅剋星』，抑制炎症反應。",
+                mechanismDetail: "雙萜類（Diterpenes）係由四個異戊二烯單元組成嘅萜類化合物。佢哋能夠抑制環氧化酶（COX）同脂氧化酶（LOX）嘅活性，減少前列腺素同白三烯等炎症介質嘅合成。部分雙萜類仲能調節核因子κB（NF-κB）信號通路，抑制促炎基因嘅表達，從而發揮抗炎作用。",
+                research: "研究顯示具抗炎及細胞毒活性，有潛在抗腫瘤價值。",
+                caution: "種子有毒，不宜食用；孕婦忌用。"
+            },
+            {
+                id: 4,
+                name: "狼尾草",
+                latin: "Pennisetum alopecuroides",
+                image: "images/狼尾草.jpeg",
+                parts: "全草、根",
+                nature: "甘，平",
+                meridian: "",
+                effects: ["清熱利尿", "止血止痛", "消腫解毒"],
+                compounds: ["多酚類", "黃酮類化合物"],
+                science: "其多酚類具抗氧化活性，與抗炎作用相關研究持續進行。",
+                culture: "因花序形似狼尾而得名，常作景觀植物，兼具生態與綠化價值。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "多酚類好似『抗氧化嘅衛士』，中和自由基，保護細胞。",
+                mechanismDetail: "多酚類（Polyphenols）含有多個酚羥基（-OH），能夠捐出電子畀自由基，將其中和為穩定嘅分子。呢個過程稱為『自由基清除』。多酚類仲能螯合金屬離子（如鐵、銅），阻止佢哋催化氧化反應。此外，多酚類能激活細胞內嘅抗氧化酶系統，如超氧化物歧化酶（SOD）同過氧化氫酶（CAT），增強細胞嘅抗氧化防禦能力。",
+                research: "抗氧化同抗炎研究持續進行中。",
+                caution: "一般安全；過敏體質者初次使用宜少量。"
+            },
+            {
+                id: 5,
+                name: "檸檬",
+                latin: "Citrus limon",
+                image: "images/檸檬.jpeg",
+                parts: "果實、果皮",
+                nature: "酸，平",
+                meridian: "歸肝、胃經",
+                effects: ["生津止渴", "和胃消滯", "化痰止咳"],
+                compounds: ["維他命C（Ascorbic acid）", "檸檬酸（Citric acid）", "黃酮類"],
+                science: "維他命C具抗氧化作用，檸檬酸（三元酸）可影響溶液pH值。",
+                culture: "常用於飲食及民間養生茶飲，屬「藥食同源」代表之一。",
+                tags: ["藥食同源", "生津"],
+                mechanismSimple: "維他命C好似『免疫系統嘅彈藥』，增強抵抗力；檸檬酸調節酸鹼平衡。",
+                mechanismDetail: "維他命C（Ascorbic acid）係水溶性抗氧化劑，能捐出電子還原自由基，保護細胞免受氧化損傷。佢仲係膠原蛋白合成嘅必需輔因子，參與羥化反應，促進脯氨酸同賴氨酸轉化為羥脯氨酸同羥賴氨酸，維持結締組織結構完整。檸檬酸（Citric acid）係三羧酸循環（TCA cycle）嘅中間產物，參與細胞能量代謝，同時能螯合鈣離子，影響鈣質吸收同代謝。",
+                research: "《本草綱目》記載檸檬可『生津止渴』；現代研究證實維他命C抗氧化功效。",
+                caution: "胃酸過多者不宜空腹食用；牙齒敏感者避免直接接觸檸檬汁。"
+            },
+            {
+                id: 6,
+                name: "腎蕨",
+                latin: "Nephrolepis exaltata",
+                image: "images/腎蕨.jpeg",
+                parts: "全草、塊莖",
+                nature: "甘，淡，涼",
+                meridian: "歸肺、膀胱經",
+                effects: ["清熱利濕", "涼血止血", "消腫解毒"],
+                compounds: ["黃酮類", "多酚類化合物"],
+                science: "其多酚類具抗氧化活性，蕨類植物亦具空氣淨化能力研究價值。",
+                culture: "常見於庭園與室內盆栽，葉形優雅，象徵生機與清新。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "多酚類具抗氧化作用，幫助清除體內自由基。",
+                mechanismDetail: "腎蕨所含嘅多酚類化合物主要係黃酮醇同酚酸類。佢哋能夠通過氫原子轉移（HAT）或單電子轉移（SET）機制，將自由基轉化為穩定嘅分子。此外，腎蕨嘅根狀莖含有澱粉同黏液質，能吸附腸道內嘅毒素同細菌，發揮清熱解毒作用。",
+                research: "蕨類植物空氣淨化能力研究中；傳統用於清熱利濕。",
+                caution: "腎蕨一般安全，但部分蕨類含原蕨苷，不宜長期大量食用。"
+            },
+            {
+                id: 7,
+                name: "十大功勞",
+                latin: "Mahonia fortunei",
+                image: "images/十大功勞.jpeg",
+                parts: "根、莖",
+                nature: "苦，寒",
+                meridian: "歸肝、胃、大腸經",
+                effects: ["清熱解毒", "瀉火燥濕", "消腫止痛"],
+                compounds: ["小檗鹼（Berberine）", "生物鹼類"],
+                science: "小檗鹼具抗菌及抗炎活性，與腸道健康研究相關。",
+                culture: "因功效廣泛，被稱為「十大功勞」，寓意功效卓著。",
+                tags: ["清熱", "解毒"],
+                mechanismSimple: "小檗鹼好似『細菌嘅剋星』，抑制多種致病菌生長。",
+                mechanismDetail: "小檗鹼（Berberine）係異喹啉類生物鹼，能夠插入細菌DNA雙螺旋結構，抑制DNA旋轉酶活性，阻止DNA複製。佢仲能抑制細菌嘅蛋白質合成，干擾核糖體功能。對於人體，小檗鹼能激活AMP活化蛋白激酶（AMPK），調節葡萄糖同脂質代謝，改善胰島素敏感性，具有降血糖同降血脂作用。",
+                research: "研究證實小檗鹼對腸道感染有效；與腸道菌群健康相關。",
+                caution: "苦寒傷胃，脾胃虛寒者慎用；不宜長期大量服用。"
+            },
+            {
+                id: 8,
+                name: "崖薑蕨",
+                latin: "Drynaria fortunei",
+                image: "images/崖薑蕨.jpeg",
+                parts: "根莖",
+                nature: "苦，溫",
+                meridian: "歸肝、腎經",
+                effects: ["補腎強骨", "活血止痛", "續傷接骨"],
+                compounds: ["黃酮類（如柚皮苷 Naringin）", "多酚類"],
+                science: "其黃酮類成分與促進骨細胞增生及骨代謝研究相關。",
+                culture: "常生於岩石縫隙，寓意堅韌不拔，亦為中醫常用跌打藥材。",
+                tags: ["活血", "補腎"],
+                mechanismSimple: "黃酮類好似『骨骼嘅建築師』，促進骨細胞增生，加速骨折癒合。",
+                mechanismDetail: "柚皮苷（Naringin）係黃酮類化合物，能夠促進成骨細胞（osteoblasts）嘅增殖同分化，同時抑制破骨細胞（osteoclasts）嘅活性。佢通過調節Wnt/β-catenin信號通路同BMP-2（骨形態發生蛋白-2）表達，促進骨基質蛋白如膠原I型同骨鈣素嘅合成。此外，柚皮苷具有抗氧化同抗炎作用，能減輕骨折部位嘅炎症反應，促進組織修復。",
+                research: "柚皮苷與骨代謝研究相關；中醫常用跌打藥材。",
+                caution: "孕婦慎用；跌打損傷初期宜配合其他治療。"
+            },
+            {
+                id: 9,
+                name: "葉下珠",
+                latin: "Phyllanthus urinaria",
+                image: "images/葉下珠.jpeg",
+                parts: "全草",
+                nature: "甘，苦，寒",
+                meridian: "歸肝、腎經",
+                effects: ["清熱利濕", "利尿通淋", "清肝明目"],
+                compounds: ["木脂素類（如 Phyllanthin）", "多酚類"],
+                science: "其木脂素類成分與抗氧化及保肝作用研究相關。",
+                culture: "因果實生於葉下而得名，民間常用作清熱涼茶原料。",
+                tags: ["清熱", "明目"],
+                mechanismSimple: "木脂素類好似『肝臟嘅守護者』，保護肝細胞免受損傷。",
+                mechanismDetail: "木脂素類（Lignans）係由兩個苯丙烷單元通過β-β'鍵連接而成嘅化合物。Phyllanthin能夠抑制肝細胞色素P450酶系統嘅活性，減少毒性代謝產物嘅生成。佢仲能增強穀胱甘肽（GSH）嘅合成，提高肝臟嘅抗氧化能力。此外，木脂素類能穩定肝細胞膜結構，減少轉氨酶（ALT、AST）嘅滲漏，保護肝功能。",
+                research: "Phyllanthin 與保肝作用研究相關；民間常用作清熱涼茶。",
+                caution: "脾胃虛寒者慎用；不宜長期大量服用。"
+            },
+            {
+                id: 10,
+                name: "八角金盤",
+                latin: "Fatsia japonica",
+                image: "images/八角金盤.jpeg",
+                parts: "葉、根",
+                nature: "辛，溫",
+                meridian: "歸肝、脾經",
+                effects: ["祛風除濕", "活血止痛", "消腫解毒"],
+                compounds: ["皂苷類（Saponins）", "三萜類化合物"],
+                science: "其皂苷類成分具抗炎及免疫調節作用之研究價值。",
+                culture: "葉形如八角展開，象徵富貴吉祥，常作庭園觀賞植物。",
+                tags: ["活血", "觀賞"],
+                mechanismSimple: "皂苷類好似『免疫系統嘅調節器』，調節免疫功能，抑制過度炎症。",
+                mechanismDetail: "皂苷類（Saponins）係由皂苷元（aglycone）同糖鏈組成嘅配糖體。佢哋能夠與細胞膜上嘅膽固醇結合，改變膜通透性，影響細胞信號傳導。對於免疫系統，皂苷類能激活巨噬細胞同自然殺傷細胞（NK cells），增強非特異性免疫。同時，佢哋能調節細胞因子嘅分泌，抑制過度炎症反應，發揮雙向免疫調節作用。",
+                research: "皂苷類具抗炎及免疫調節作用研究中。",
+                caution: "孕婦慎用；皂苷類可能刺激胃腸，宜飯後服用。"
+            },
+            {
+                id: 11,
+                name: "石斛",
+                latin: "Dendrobium officinale",
+                image: "images/石斛.jpeg",
+                parts: "莖",
+                nature: "甘，微寒",
+                meridian: "歸胃、腎經",
+                effects: ["養陰清熱", "生津止渴", "益胃滋陰"],
+                compounds: ["多醣類（Polysaccharides）", "石斛鹼（Alkaloids）"],
+                science: "其多醣類成分與免疫調節及抗氧化作用研究相關。",
+                culture: "列為名貴中藥材之一，自古被視為滋補養生佳品。",
+                tags: ["養陰", "滋補"],
+                mechanismSimple: "多醣類好似『免疫系統嘅教練』，教巨噬細胞更有效地消滅病菌，增強身體抵抗力。",
+                mechanismDetail: "石斛多醣（Dendrobium polysaccharides）係由多個單糖通過糖苷鍵連接而成嘅大分子化合物。佢哋能夠與巨噬細胞表面嘅受體（如TLR4、Dectin-1）結合，激活MAPK同NF-κB信號通路，促進細胞因子（如IL-1β、TNF-α、IFN-γ）嘅分泌。此外，多醣類能促進T淋巴細胞同B淋巴細胞嘅增殖，增強特異性免疫功能。研究仲發現，石斛多醣能抑制腫瘤細胞嘅增殖，誘導其凋亡。",
+                research: "2010版《中國藥典》單獨收錄；研究證實多醣具有抗腫瘤活性，能抑制癌細胞增殖。",
+                caution: "感冒發熱期間不宜服用；脾胃虛寒者慎用。"
+            },
+            {
+                id: 12,
+                name: "黃皮",
+                latin: "Clausena lansium",
+                image: "images/黃皮.jpeg",
+                parts: "果實、果皮、葉",
+                nature: "辛，甘，微苦，溫",
+                meridian: "歸肺、胃經",
+                effects: ["行氣止痛", "化痰止咳", "和胃消滯"],
+                compounds: ["揮發油", "黃酮類", "檸檬烯（Limonene）"],
+                science: "其揮發油成分具抗菌及抗氧化活性，與氣味來源相關。",
+                culture: "嶺南常見果樹，果可食用，亦為民間止咳良材，屬「藥食同源」代表之一。",
+                tags: ["藥食同源", "止咳"],
+                mechanismSimple: "揮發油好似『氣管嘅舒張劑』，幫助放鬆支氣管，減輕咳嗽。",
+                mechanismDetail: "黃皮所含嘅揮發油主要係檸檬烯（Limonene）同芳樟醇（Linalool）。檸檬烯能抑制氣道平滑肌細胞內鈣離子（Ca²⁺）嘅內流，降低細胞內鈣濃度，從而放鬆支氣管平滑肌，擴張氣道。芳樟醇則能抑制乙醯膽鹼（acetylcholine）嘅釋放，減少氣道痙攣。此外，揮發油具有抗菌同祛痰作用，能稀釋痰液，促進排出。",
+                research: "嶺南民間長期使用；揮發油具抗菌及抗氧化活性。",
+                caution: "熱咳者宜用，寒咳者慎用；胃潰瘍患者不宜多食。"
+            },
+            {
+                id: 13,
+                name: "小豆樹",
+                latin: "Ormosia pachycarpa",
+                image: "images/小豆樹.jpeg",
+                parts: "根、樹皮",
+                nature: "苦，平",
+                meridian: "",
+                effects: ["活血止痛", "消腫解毒", "祛風除濕"],
+                compounds: ["生物鹼類", "黃酮類化合物"],
+                science: "其生物鹼類成分具生理活性研究價值，種子鮮紅具警示作用。",
+                culture: "種子鮮紅光亮，常用作飾物或象徵吉祥，但種子有毒，不可誤食。",
+                tags: ["活血"],
+                mechanismSimple: "生物鹼類好似『疼痛嘅剋星』，抑制神經傳導，減輕痛感。",
+                mechanismDetail: "小豆樹所含嘅生物鹼類主要係喹啉類同異喹啉類化合物。佢哋能夠與神經細胞膜上嘅鈉離子通道結合，抑制鈉離子內流，阻止動作電位嘅產生同傳導，從而發揮局部麻醉同鎮痛作用。此外，部分生物鹼類能抑制炎症介質如前列腺素同白三烯嘅合成，減輕炎症性疼痛。",
+                research: "生物鹼類具生理活性研究價值；種子鮮紅具警示作用。",
+                caution: "種子有毒，不可誤食；孕婦忌用。"
+            },
+            {
+                id: 14,
+                name: "鱷梨樹",
+                latin: "Persea americana",
+                image: "images/鱷梨.jpeg",
+                parts: "果實、葉",
+                nature: "甘，平",
+                meridian: "",
+                effects: ["潤腸通便", "滋養補益", "降脂護心"],
+                compounds: ["單元不飽和脂肪酸（Oleic acid）", "維他命E", "多酚類"],
+                science: "其油脂以單元不飽和脂肪酸為主，與心血管健康研究相關。",
+                culture: "原產中南美洲，近代廣泛食用，屬營養價值高之果樹，亦為「藥食同源」延伸代表。",
+                tags: ["藥食同源", "滋補"],
+                mechanismSimple: "單元不飽和脂肪酸好似『血管嘅清道夫』，降低壞膽固醇，保護心血管。",
+                mechanismDetail: "油酸（Oleic acid）係單元不飽和脂肪酸（MUFA），佔鱷梨油脂嘅60-70%。佢能夠降低低密度脂蛋白膽固醇（LDL-C）嘅氧化敏感性，減少泡沫細胞嘅形成，從而抑制動脈粥樣硬化嘅發展。此外，油酸能提高高密度脂蛋白膽固醇（HDL-C）水平，促進膽固醇嘅逆向轉運。鱷梨仲含有植物固醇，能競爭性抑制腸道對膽固醇嘅吸收。",
+                research: "地中海飲食核心成分；與心血管健康研究廣泛。",
+                caution: "熱量較高，肥胖者適量食用；對乳膠過敏者可能交叉過敏。"
+            },
+            {
+                id: 15,
+                name: "南天竹",
+                latin: "Nandina domestica",
+                image: "images/南天竹.jpeg",
+                parts: "果實、葉",
+                nature: "苦，寒",
+                meridian: "歸肺經",
+                effects: ["清肺止咳", "平喘化痰", "清熱解毒"],
+                compounds: ["生物鹼類（Alkaloids）", "黃酮類"],
+                science: "其生物鹼類具鎮咳及抗炎活性，但果實含毒性成分，不可過量。",
+                culture: "常作庭園觀賞植物，冬季紅果鮮明，象徵吉祥與喜慶。",
+                tags: ["止咳", "觀賞"],
+                mechanismSimple: "生物鹼類好似『咳嗽嘅抑制劑』，抑制咳嗽中樞，減少咳嗽頻率。",
+                mechanismDetail: "南天竹所含嘅生物鹼類主要係南天竹鹼（Nantenine）同南天竹寧鹼（Nanthenine）。佢哋能夠與腦幹嘅咳嗽中樞結合，抑制咳嗽反射嘅傳出。此外，佢哋具有抗膽鹼能作用，能放鬆支氣管平滑肌，減輕喘息。但係，南天竹果實含有毒性生物鹼，過量服用會抑制呼吸中樞，導致呼吸衰竭。",
+                research: "生物鹼類具鎮咳及抗炎活性；但果實含毒性成分。",
+                caution: "果實有毒，不可過量；孕婦忌用；僅供觀賞，不宜藥用。"
+            },
+            {
+                id: 16,
+                name: "麥冬",
+                latin: "Ophiopogon japonicus",
+                image: "images/麥冬.jpeg",
+                parts: "塊根",
+                nature: "甘，微苦，微寒",
+                meridian: "歸心、肺、胃經",
+                effects: ["養陰潤肺", "生津止渴", "清心除煩"],
+                compounds: ["多醣類（Polysaccharides）", "皂苷類（Saponins）"],
+                science: "其多醣類成分與免疫調節及抗氧化作用研究相關。",
+                culture: "常用於清潤湯水與涼茶配方，為「養陰生津」代表藥材之一。",
+                tags: ["養陰", "生津"],
+                mechanismSimple: "多醣類好似『肺臟嘅潤滑劑』，滋潤肺組織，減輕乾咳。",
+                mechanismDetail: "麥冬多醣（Ophiopogon polysaccharides）係由葡萄糖、果糖、半乳糖等單糖組成嘅雜多醣。佢哋能夠增加呼吸道黏膜嘅分泌，形成保護膜，減少刺激物對黏膜嘅直接接觸。此外，多醣類具有抗氧化作用，能清除肺部嘅自由基，減輕氧化應激對肺組織嘅損傷。麥冬仲含有甾體皂苷，能抑制炎症反應，減輕肺部炎症。",
+                research: "多醣類與免疫調節及抗氧化作用研究相關；常用於清潤湯水。",
+                caution: "風寒咳嗽者慎用；脾胃虛寒者不宜長期服用。"
+            },
+            {
+                id: 17,
+                name: "石榴",
+                latin: "Punica granatum",
+                image: "images/石榴.jpeg",
+                parts: "果皮、根皮、果實",
+                nature: "酸，溫",
+                meridian: "歸大腸、腎經",
+                effects: ["澀腸止瀉", "收斂止血", "殺蟲止痢"],
+                compounds: ["鞣質（Tannins）", "花青素（Anthocyanins）", "多酚類"],
+                science: "其多酚及花青素具抗氧化活性，與腸道健康研究相關。",
+                culture: "果實多籽，象徵多子多福，為傳統吉祥植物之一。",
+                tags: ["藥食同源", "止血"],
+                mechanismSimple: "鞣質好似『腸道嘅收斂劑』，收斂止瀉，保護腸道黏膜。",
+                mechanismDetail: "鞣質（Tannins）係多酚類化合物，含有多個酚羥基，能與蛋白質結合形成不溶性複合物。喺腸道內，鞣質能與黏膜表面嘅蛋白質結合，形成保護膜，減少刺激。佢仲能抑制腸道細菌嘅生長，減少毒素產生。石榴所含嘅安石榴苷（Punicalagins）係水解鞣質，喺體內水解為鞣花酸（Ellagic acid），具有強大嘅抗氧化同抗炎作用。",
+                research: "多酚及花青素具抗氧化活性；與腸道健康研究相關。",
+                caution: "便秘者慎用；不宜與含鐵質食物同時食用（影響吸收）。"
+            },
+            {
+                id: 18,
+                name: "絡石",
+                latin: "Trachelospermum jasminoides",
+                image: "images/絡石.jpeg",
+                parts: "藤莖、葉",
+                nature: "苦，微寒",
+                meridian: "歸肝、腎經",
+                effects: ["祛風通絡", "活血止痛", "清熱消腫"],
+                compounds: ["木脂素類（Lignans）", "三萜類化合物"],
+                science: "其木脂素類成分具抗炎及抗氧化活性研究價值。",
+                culture: "常作攀援觀賞植物，花香清雅，寓意堅韌與延綿不息。",
+                tags: ["活血", "觀賞"],
+                mechanismSimple: "木脂素類好似『經絡嘅疏通劑』，促進血液循環，消除瘀滯。",
+                mechanismDetail: "絡石所含嘅木脂素類主要係松脂醇（Pinoresinol）同落葉松脂醇（Lariciresinol）。佢哋能夠抑制血小板活化因子（PAF）嘅活性，減少血小板聚集，從而降低血液黏稠度，促進血液循環。此外，木脂素類能擴張血管，改善微循環，消除局部瘀血同水腫。",
+                research: "木脂素類具抗炎及抗氧化活性研究價值。",
+                caution: "孕婦慎用；月經過多者慎用。"
+            },
+            {
+                id: 19,
+                name: "紫蘇",
+                latin: "Perilla frutescens",
+                image: "images/紫蘇.jpeg",
+                parts: "葉、莖、種子",
+                nature: "辛，溫",
+                meridian: "歸肺、脾經",
+                effects: ["解表散寒", "行氣和胃", "解魚蟹毒"],
+                compounds: ["紫蘇醛（Perillaldehyde）", "多酚類", "揮發油"],
+                science: "其揮發油具抗氧化及抗炎活性，紫蘇醛為主要芳香成分。",
+                culture: "常見於飲食及藥膳，屬「藥食同源」代表植物之一。",
+                tags: ["藥食同源", "解表"],
+                mechanismSimple: "紫蘇醛好似『病毒嘅攔路虎』，能阻止病毒進入細胞，中研院研究發現可抑制新冠病毒複製。",
+                mechanismDetail: "紫蘇醛（Perillaldehyde）係紫蘇揮發油嘅主要成分，佔40-50%。佢能夠與病毒表面嘅刺突蛋白（spike protein）結合，改變其構象，阻止病毒與宿主細胞表面嘅ACE2受體結合，從而抑制病毒進入細胞。此外，紫蘇醛能抑制病毒複製所需嘅蛋白酶活性，減少病毒載量。中研院2021年嘅研究證實，紫蘇萃取物對新冠病毒（SARS-CoV-2）具有抑制作用。",
+                research: "中研院2021年研究：紫蘇萃取物可降低新冠病毒量60-80%；對金黃色葡萄球菌有抑制作用。",
+                caution: "氣虛多汗者慎用；不宜長期大量服用。"
+            },
+            {
+                id: 20,
+                name: "左手香",
+                latin: "Plectranthus amboinicus",
+                image: "images/左手香.jpeg",
+                parts: "葉",
+                nature: "辛，溫",
+                meridian: "歸肺、脾經",
+                effects: ["宣肺止咳", "化痰平喘", "消腫止痛"],
+                compounds: ["揮發油（如 Thymol、Carvacrol）", "多酚類"],
+                science: "其揮發油具抗菌及抗炎活性，與呼吸道舒緩作用相關。",
+                culture: "民間常作止咳草藥及香草使用，氣味濃郁，易於家庭栽培。",
+                tags: ["止咳", "藥食同源"],
+                mechanismSimple: "揮發油好似『呼吸道嘅舒緩劑』，放鬆支氣管，減輕喘息。",
+                mechanismDetail: "左手香所含嘅揮發油主要係百里香酚（Thymol）同香芹酚（Carvacrol）。佢哋能抑制氣道平滑肌細胞內磷酸二酯酶（PDE）嘅活性，增加環磷酸腺苷（cAMP）嘅濃度，從而放鬆平滑肌，擴張支氣管。此外，佢哋具有抗菌同祛痰作用，能抑制呼吸道病原菌嘅生長，稀釋痰液，促進排出。",
+                research: "Thymol 同 Carvacrol 具抗菌及抗炎活性；與呼吸道舒緩作用相關。",
+                caution: "孕婦慎用；嬰幼兒不宜大量使用。"
+            },
+            {
+                id: 21,
+                name: "木瓜",
+                latin: "Carica papaya",
+                image: "images/木瓜.jpeg",
+                parts: "果實、葉、種子",
+                nature: "甘，平",
+                meridian: "歸脾、胃經",
+                effects: ["和胃消食", "舒筋活絡", "潤腸通便"],
+                compounds: ["木瓜酵素（Papain）", "維他命C", "多酚類"],
+                science: "木瓜酵素屬蛋白酶，可分解蛋白質，與消化作用相關。",
+                culture: "常見於嶺南飲食與湯水，兼具食療與日常保健價值。",
+                tags: ["藥食同源", "消食"],
+                mechanismSimple: "木瓜酵素好似『蛋白質嘅剪刀』，分解蛋白質，幫助消化。",
+                mechanismDetail: "木瓜酵素（Papain）係一種半胱氨酸蛋白酶，能水解蛋白質中嘅肽鍵，將大分子蛋白質分解為小分子肽同氨基酸。佢嘅活性中心含有半胱氨酸殘基，能攻擊肽鍵嘅羰基碳，促進水解反應。木瓜酵素喺廣泛嘅pH範圍（pH 3-11）同溫度範圍（10-90°C）內保持活性，特別適合喺胃腸道環境中發揮作用。此外，佢具有抗炎同免疫調節作用。",
+                research: "木瓜酵素屬蛋白酶，可分解蛋白質，與消化作用相關。",
+                caution: "孕婦慎用（可能刺激子宮）；胃潰瘍患者不宜空腹食用。"
+            },
+            {
+                id: 22,
+                name: "白鶴靈芝",
+                latin: "Clerodendrum chinense",
+                image: "images/白鶴靈芝.jpeg",
+                parts: "全草、葉",
+                nature: "苦，涼",
+                meridian: "歸肺、肝經",
+                effects: ["清熱解毒", "消腫止痛", "祛風止癢"],
+                compounds: ["黃酮類", "二萜類化合物"],
+                science: "其黃酮類具抗氧化及抗炎活性研究價值。",
+                culture: "花形潔白似白鶴展翅，寓意清雅純潔，常見於庭園觀賞與民間草藥應用。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "黃酮類好似『炎症嘅滅火器』，抑制炎症反應，減輕紅腫。",
+                mechanismDetail: "白鶴靈芝所含嘅黃酮類主要係黃酮醇同黃酮苷。佢哋能抑制炎症介質如一氧化氮（NO）、前列腺素E2（PGE2）同腫瘤壞死因子-α（TNF-α）嘅產生。佢哋嘅作用機制包括：抑制誘導型一氧化氮合酶（iNOS）同環氧化酶-2（COX-2）嘅表達；抑制NF-κB同MAPK信號通路嘅激活；清除自由基，減輕氧化應激。",
+                research: "黃酮類具抗氧化及抗炎活性研究價值。",
+                caution: "一般安全；過敏體質者初次使用宜少量。"
+            },
+            {
+                id: 23,
+                name: "百里香",
+                latin: "Thymus vulgaris",
+                image: "images/百里香.jpeg",
+                parts: "全草",
+                nature: "辛，溫",
+                meridian: "（中醫典籍記載較少，屬西方草藥應用）",
+                effects: ["宣肺止咳", "抗菌消炎", "行氣止痛"],
+                compounds: ["揮發油（百里香酚Thymol）", "黃酮類"],
+                science: "百里香酚具抗菌及抗氧化活性，為主要芳香成分。",
+                culture: "原產地中海地區，常作香草及藥草使用，象徵勇氣與力量。",
+                tags: ["止咳", "藥食同源"],
+                mechanismSimple: "百里香酚好似『細菌嘅剋星』，破壞細菌細胞壁，抑制細菌生長。",
+                mechanismDetail: "百里香酚（Thymol）係一種單萜酚類化合物，具有親脂性，能穿透細菌嘅細胞膜。佢能與細胞膜上嘅磷脂雙分子層相互作用，增加膜通透性，導致細胞內容物滲漏。此外，百里香酚能抑制細菌嘅呼吸鏈，干擾能量代謝。對於真菌，百里香酚能破壞真菌細胞壁嘅完整性，抑制其生長。",
+                research: "百里香酚具抗菌及抗氧化活性，為主要芳香成分。",
+                caution: "孕婦慎用；甲狀腺功能低下者慎用。"
+            },
+            {
+                id: 24,
+                name: "九層塔",
+                latin: "Ocimum basilicum",
+                image: "images/九層塔.jpeg",
+                parts: "葉、全草",
+                nature: "辛，溫",
+                meridian: "歸肺、脾經",
+                effects: ["行氣和中", "化濕止嘔", "解毒消腫"],
+                compounds: ["芳樟醇（Linalool）", "揮發油", "黃酮類"],
+                science: "其揮發油具抗菌及抗氧化活性，芳樟醇為主要芳香成分。",
+                culture: "常見於東南亞飲食與藥膳，屬「藥食同源」香草植物之一。",
+                tags: ["藥食同源", "行氣"],
+                mechanismSimple: "芳樟醇好似『腸胃嘅安撫劑』，放鬆腸胃平滑肌，減輕痙攣。",
+                mechanismDetail: "芳樟醇（Linalool）係一種單萜醇類化合物，能抑制平滑肌細胞內鈣離子（Ca²⁺）嘅內流，降低細胞內鈣濃度，從而放鬆平滑肌。佢仲能抑制乙醯膽鹼（acetylcholine）同組胺（histamine）嘅釋放，減少腸胃痙攣。此外，芳樟醇具有鎮靜同抗焦慮作用，能通過調節GABA受體，減輕神經緊張。",
+                research: "揮發油具抗菌及抗氧化活性；芳樟醇為主要芳香成分。",
+                caution: "孕婦慎用；不宜長期大量服用。"
+            },
+            {
+                id: 25,
+                name: "薄荷",
+                latin: "Mentha haplocalyx",
+                image: "images/薄荷.jpeg",
+                parts: "全草、葉",
+                nature: "辛，涼",
+                meridian: "歸肺、肝經",
+                effects: ["疏散風熱", "清利頭目", "利咽透疹"],
+                compounds: ["薄荷醇（Menthol）", "揮發油", "黃酮類"],
+                science: "薄荷醇具清涼感受體作用（TRPM8受體），與鎮痛及舒緩作用相關。",
+                culture: "常見於涼茶與食療配方，清香醒神，屬「藥食同源」代表植物之一。",
+                tags: ["藥食同源", "清熱"],
+                mechanismSimple: "薄荷醇好似『冷感開關』，激活口腔同皮膚嘅冷感受體，令大腦以為降溫咗，產生清涼感。",
+                mechanismDetail: "薄荷醇（Menthol）能與瞬時受體電位通道M8（TRPM8）結合，呢係一種非選擇性陽離子通道，主要表達喺冷敏感神經末梢。當薄荷醇激活TRPM8，鈣離子同鈉離子內流，產生去極化，形成神經衝動，傳遞到腦幹嘅體感皮層，產生冷感。呢個過程唔會實際降低組織溫度，而係『欺騙』神經系統。薄荷醇仲能激活κ-鴉片受體，發揮鎮痛作用。",
+                research: "《本草綱目》記載：『薄荷辛能發散、涼能清利』；現代研究證實可提振精神、趕走睡意。",
+                caution: "嬰幼兒、孕婦慎用；薄荷醇過量可能抑制呼吸。"
+            },
+            {
+                id: 26,
+                name: "佛手果",
+                latin: "Citrus medica var. sarcodactylis",
+                image: "images/佛手果.jpeg",
+                parts: "果實、果皮",
+                nature: "辛，苦，溫",
+                meridian: "歸肝、脾、胃經",
+                effects: ["疏肝理氣", "和胃止痛", "燥濕化痰"],
+                compounds: ["揮發油（如檸檬烯 Limonene）", "黃酮類"],
+                science: "其揮發油具抗氧化及促進消化作用研究價值。",
+                culture: "果形似佛手，象徵吉祥與福氣，常見於嶺南庭園與供果文化。",
+                tags: ["理氣", "觀賞"],
+                mechanismSimple: "揮發油好似『氣機嘅疏通劑』，促進氣血運行，消除脹滿。",
+                mechanismDetail: "佛手果所含嘅揮發油主要係檸檬烯（Limonene）同γ-萜品烯（γ-Terpinene）。佢哋能刺激腸胃黏膜，促進消化液（胃液、膽汁、胰液）嘅分泌，增強消化能力。此外，佢哋能放鬆腸胃平滑肌，促進蠕動，消除氣滯同脹滿。佛手果仲含有黃酮類化合物，能抑制胃酸分泌，保護胃黏膜。",
+                research: "揮發油具抗氧化及促進消化作用研究價值。",
+                caution: "孕婦慎用；陰虛火旺者慎用。"
+            },
+            {
+                id: 27,
+                name: "香茅",
+                latin: "Cymbopogon citratus",
+                image: "images/香茅.jpeg",
+                parts: "全草",
+                nature: "辛，溫",
+                meridian: "歸肺、脾經",
+                effects: ["行氣止痛", "健胃消滯", "驅風散寒"],
+                compounds: ["檸檬醛（Citral）", "揮發油", "多酚類"],
+                science: "檸檬醛為主要芳香成分，具抗菌及抗氧化活性。",
+                culture: "常見於東南亞飲食及草本茶飲，屬「藥食同源」香草植物之一。",
+                tags: ["藥食同源", "行氣"],
+                mechanismSimple: "檸檬醛好似『腸胃嘅按摩師』，促進消化液分泌，幫助消化。",
+                mechanismDetail: "檸檬醛（Citral）係由橙花醛（Neral）同牻牛兒醛（Geranial）組成嘅混合物。佢能刺激腸胃黏膜上嘅化學感受器，通過迷走神經反射，促進唾液、胃液同胰液嘅分泌。此外，檸檬醛能促進腸道蠕動，加速食物通過腸道，減少便秘。佢仲具有抗菌作用，能抑制腸道致病菌嘅生長。",
+                research: "檸檬醛為主要芳香成分，具抗菌及抗氧化活性。",
+                caution: "孕婦慎用；皮膚敏感者外用宜稀釋。"
+            },
+            {
+                id: 28,
+                name: "迷迭香",
+                latin: "Rosmarinus officinalis",
+                image: "images/迷迭香.jpeg",
+                parts: "全草、葉",
+                nature: "辛，溫",
+                meridian: "（中醫典籍記載較少，屬西方草藥應用）",
+                effects: ["行氣止痛", "提神醒腦", "抗菌消炎"],
+                compounds: ["迷迭香酸（Rosmarinic acid）", "揮發油（如 Cineole）"],
+                science: "迷迭香酸具抗氧化及抗炎活性，與記憶功能研究相關。",
+                culture: "原產地中海地區，古希臘視為記憶與忠誠象徵，常作香草與藥草使用。",
+                tags: ["藥食同源", "提神"],
+                mechanismSimple: "迷迭香酸好似『記憶嘅守護者』，保護腦細胞，改善認知功能。",
+                mechanismDetail: "迷迭香酸（Rosmarinic acid）能穿越血腦屏障，進入中樞神經系統。佢能抑制乙醯膽鹼酯酶（AChE）嘅活性，減少乙醯膽鹼嘅分解，從而增強膽鹼能神經傳導，改善記憶同學習能力。此外，迷迭香酸能清除腦內嘅自由基，減輕氧化應激對神經細胞嘅損傷，預防神經退行性疾病如阿茲海默症。",
+                research: "迷迭香酸具抗氧化及抗炎活性，與記憶功能研究相關。",
+                caution: "孕婦慎用；癲癇患者慎用（可能誘發發作）。"
+            },
+            {
+                id: 29,
+                name: "油橄欖樹",
+                latin: "Olea europaea",
+                image: "images/油橄欖樹.jpeg",
+                parts: "果實、葉",
+                nature: "甘，平",
+                meridian: "（中醫典籍記載較少，屬食療應用）",
+                effects: ["潤腸通便", "養陰護心", "抗氧化保健"],
+                compounds: ["橄欖多酚（如 Oleuropein）", "單元不飽和脂肪酸（Oleic acid）"],
+                science: "其多酚類具抗氧化及抗炎活性，與心血管健康研究相關。",
+                culture: "原產地中海地區，自古象徵和平與繁榮，為地中海飲食核心植物之一。",
+                tags: ["藥食同源", "滋補"],
+                mechanismSimple: "橄欖多酚好似『血管嘅保護傘』，保護血管內皮，減少氧化損傷。",
+                mechanismDetail: "橄欖多酚主要係羥基酪醇（Hydroxytyrosol）同橄欖苦苷（Oleuropein）。佢哋能抑制低密度脂蛋白膽固醇（LDL-C）嘅氧化，減少氧化型LDL（ox-LDL）嘅形成，從而抑制泡沫細胞嘅形成同動脈粥樣硬化斑塊嘅發展。此外，佢哋能促進一氧化氮（NO）嘅釋放，擴張血管，降低血壓。橄欖多酚仲能抑制血小板聚集，減少血栓風險。",
+                research: "多酚類具抗氧化及抗炎活性，與心血管健康研究相關。",
+                caution: "一般安全；膽囊疾病患者適量食用。"
+            },
+            {
+                id: 30,
+                name: "艾草",
+                latin: "Artemisia argyi",
+                image: "images/艾草.jpeg",
+                parts: "葉",
+                nature: "辛，苦，溫",
+                meridian: "歸肝、脾、腎經",
+                effects: ["溫經止血", "散寒止痛", "祛濕止癢"],
+                compounds: ["揮發油（如 Cineole）", "黃酮類"],
+                science: "其揮發油具抗菌及抗炎活性，與艾灸應用相關研究持續進行。",
+                culture: "端午節常掛艾草以辟邪避穢，亦為中醫艾灸療法的重要材料。",
+                tags: ["溫經", "驅蟲"],
+                mechanismSimple: "艾草揮發油好似『天然消毒劑』，對多種細菌有殺滅作用；艾灸時嘅溫熱可促進血液循環。",
+                mechanismDetail: "艾草揮發油含有1,8-桉葉素（1,8-Cineole）、樟腦（Camphor）、龍腦（Borneol）等成分。佢哋能破壞細菌嘅細胞膜，抑制其呼吸鏈，從而發揮抗菌作用。對於真菌，佢哋能抑制菌絲生長同孢子萌發。艾灸時，燃燒產生嘅溫熱能刺激局部血管擴張，促進血液循環，增強組織嘅新陳代謝同修復能力。此外，艾草燃燒產生嘅紅外線能穿透皮膚，深入組織，發揮溫熱治療作用。",
+                research: "《孟子》：『猶七年之病，求三年之艾也』；研究證實對炭疽桿菌、金黃色葡萄球菌等有抗菌作用。",
+                caution: "陰虛血熱者慎用；艾灸時注意溫度，避免燙傷。"
+            },
+            {
+                id: 31,
+                name: "十萬錯",
+                latin: "Hedyotis diffusa",
+                image: "images/十萬錯.jpeg",
+                parts: "全草",
+                nature: "苦，甘，寒",
+                meridian: "歸胃、大腸、小腸經",
+                effects: ["清熱解毒", "利濕消腫", "散瘀止痛"],
+                compounds: ["環烯醚萜類（Iridoids）", "黃酮類", "多酚類"],
+                science: "其環烯醚萜類成分具抗炎及抗氧化活性研究價值。",
+                culture: "民間常用作清熱草藥，因分枝繁多、蔓延迅速，故有「十萬錯」之名。",
+                tags: ["清熱", "解毒"],
+                mechanismSimple: "環烯醚萜類好似『炎症嘅滅火器』，抑制炎症介質，減輕紅腫。",
+                mechanismDetail: "環烯醚萜類（Iridoids）係一類單萜化合物，具有環戊烷吡喃環結構。佢哋能抑制炎症介質如一氧化氮（NO）、前列腺素E2（PGE2）同腫瘤壞死因子-α（TNF-α）嘅產生。佢哋嘅作用機制包括：抑制誘導型一氧化氮合酶（iNOS）同環氧化酶-2（COX-2）嘅表達；抑制NF-κB信號通路嘅激活；清除自由基，減輕氧化應激。",
+                research: "環烯醚萜類成分具抗炎及抗氧化活性研究價值。",
+                caution: "脾胃虛寒者慎用；孕婦忌用。"
+            },
+            {
+                id: 32,
+                name: "香水檸檬",
+                latin: "Citrus limon",
+                image: "images/香水檸檬.jpeg",
+                parts: "果實、果皮",
+                nature: "酸，平",
+                meridian: "歸肝、胃經",
+                effects: ["生津止渴", "和胃消滯", "化痰止咳"],
+                compounds: ["維他命C（Ascorbic acid）", "檸檬酸（Citric acid）", "揮發油（如 Limonene）"],
+                science: "其揮發油為主要香氣來源，具抗氧化及抑菌活性。",
+                culture: "果香濃郁，常用於飲品與食療，屬「藥食同源」代表果樹之一。",
+                tags: ["藥食同源", "生津"],
+                mechanismSimple: "揮發油好似『氣管嘅舒張劑』，幫助放鬆支氣管，減輕咳嗽。",
+                mechanismDetail: "香水檸檬所含嘅揮發油主要係檸檬烯（Limonene）同檸檬醛（Citral）。檸檬烯能抑制氣道平滑肌細胞內鈣離子（Ca²⁺）嘅內流，降低細胞內鈣濃度，從而放鬆支氣管平滑肌，擴張氣道。檸檬醛則能抑制乙醯膽鹼（acetylcholine）嘅釋放，減少氣道痙攣。此外，揮發油具有抗菌同祛痰作用，能稀釋痰液，促進排出。",
+                research: "揮發油為主要香氣來源，具抗氧化及抑菌活性。",
+                caution: "胃酸過多者不宜空腹食用；牙齒敏感者避免直接接觸。"
+            },
+            {
+                id: 33,
+                name: "大紅花",
+                latin: "Hibiscus rosa-sinensis",
+                image: "images/大紅花.jpeg",
+                parts: "花、葉",
+                nature: "甘，涼",
+                meridian: "歸肺、肝經",
+                effects: ["清熱利濕", "涼血解毒", "消腫止痛"],
+                compounds: ["花青素（Anthocyanins）", "黃酮類", "多酚類"],
+                science: "其花青素具抗氧化活性，可作天然酸鹼指示劑觀察顏色變化。",
+                culture: "花色鮮艷，象徵熱情與吉祥，常見於嶺南庭園觀賞植物。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "花青素好似『酸鹼嘅指示劑』，隨pH值變化顏色；同時具強大抗氧化能力。",
+                mechanismDetail: "花青素（Anthocyanins）係水溶性黃酮類化合物，其結構中嘅烊鹽離子（flavylium cation）能隨pH值變化而改變顏色：酸性環境下呈紅色，中性呈紫色，鹼性呈藍色。呢個特性令佢成為天然嘅酸鹼指示劑。此外，花青素含有多個酚羥基，能捐出電子畀自由基，將其中和為穩定嘅分子，發揮抗氧化作用。佢仲能激活抗氧化酶系統，增強細胞嘅抗氧化防禦能力。",
+                research: "花青素具抗氧化活性，可作天然酸鹼指示劑觀察顏色變化。",
+                caution: "一般安全；孕婦適量食用。"
+            },
+            {
+                id: 34,
+                name: "銀邊麥冬",
+                latin: "Ophiopogon japonicus (Variegata)",
+                image: "images/銀邊麥冬.jpeg",
+                parts: "塊根",
+                nature: "甘，微苦，微寒",
+                meridian: "歸心、肺、胃經",
+                effects: ["養陰潤肺", "生津止渴", "清心除煩"],
+                compounds: ["多醣類（Polysaccharides）", "皂苷類（Saponins）"],
+                science: "其多醣類與免疫調節及抗氧化作用研究相關。",
+                culture: "為麥冬的園藝變種，葉緣銀白相間，兼具藥用與觀賞價值。",
+                tags: ["養陰", "觀賞"],
+                mechanismSimple: "多醣類好似『肺臟嘅潤滑劑』，滋潤肺組織，減輕乾咳。",
+                mechanismDetail: "銀邊麥冬多醣（Ophiopogon polysaccharides）係由葡萄糖、果糖、半乳糖等單糖組成嘅雜多醣。佢哋能夠增加呼吸道黏膜嘅分泌，形成保護膜，減少刺激物對黏膜嘅直接接觸。此外，多醣類具有抗氧化作用，能清除肺部嘅自由基，減輕氧化應激對肺組織嘅損傷。銀邊麥冬仲含有甾體皂苷，能抑制炎症反應，減輕肺部炎症。",
+                research: "多醣類與免疫調節及抗氧化作用研究相關。",
+                caution: "風寒咳嗽者慎用；脾胃虛寒者不宜長期服用。"
+            },
+            {
+                id: 35,
+                name: "三色堇",
+                latin: "Viola tricolor",
+                image: "images/三色堇.jpeg",
+                parts: "全草、花",
+                nature: "苦，寒",
+                meridian: "",
+                effects: ["清熱解毒", "涼血消炎", "利尿消腫"],
+                compounds: ["花青素（Anthocyanins）", "黃酮類", "多酚類"],
+                science: "其花青素具抗氧化活性，可觀察不同pH值下顏色變化。",
+                culture: "花色多變，象徵思念與純真，常作觀賞及可食用花卉。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "花青素好似『眼睛嘅保護傘』，保護視網膜，減輕光損傷。",
+                mechanismDetail: "三色堇所含嘅花青素主要係矢車菊素（Cyanidin）同飛燕草素（Delphinidin）嘅糖苷。佢哋能吸收藍光（400-500 nm），減少藍光對視網膜嘅光化學損傷。此外，花青素能促進視網膜中視紫紅質（rhodopsin）嘅再生，改善夜間視力。佢仲能增強眼部微循環，改善視神經營養供應。",
+                research: "花青素具抗氧化活性，可觀察不同pH值下顏色變化。",
+                caution: "一般安全；過敏體質者初次使用宜少量。"
+            },
+            {
+                id: 36,
+                name: "桂花",
+                latin: "Osmanthus fragrans",
+                image: "images/桂花.jpeg",
+                parts: "花",
+                nature: "辛，溫",
+                meridian: "歸肺、脾經",
+                effects: ["溫肺化痰", "行氣止痛", "和中開胃"],
+                compounds: ["揮發油（如 Linalool）", "黃酮類"],
+                science: "其揮發油為主要芳香來源，具抗氧化及舒緩作用研究價值。",
+                culture: "花香濃郁，自古象徵高潔與富貴，常見於月餅、花茶及傳統節慶食品。",
+                tags: ["藥食同源", "溫肺"],
+                mechanismSimple: "揮發油好似『氣機嘅疏通劑』，促進氣血運行，消除脹滿。",
+                mechanismDetail: "桂花所含嘅揮發油主要係芳樟醇（Linalool）同紫羅蘭酮（Ionone）。芳樟醇能抑制平滑肌細胞內鈣離子（Ca²⁺）嘅內流，放鬆平滑肌，促進氣血運行。紫羅蘭酮則具有鎮靜作用，能減輕焦慮同緊張。此外，桂花揮發油能刺激腸胃黏膜，促進消化液分泌，增強消化能力，消除脹滿。",
+                research: "揮發油為主要芳香來源，具抗氧化及舒緩作用研究價值。",
+                caution: "孕婦慎用；熱性體質者不宜過量。"
+            },
+            {
+                id: 37,
+                name: "朝霧草",
+                latin: "Artemisia schmidtiana",
+                image: "images/朝霧草.jpeg",
+                parts: "全草",
+                nature: "辛，苦，溫",
+                meridian: "",
+                effects: ["祛風散寒", "行氣止痛", "抗菌消炎"],
+                compounds: ["揮發油（如 Cineole）", "倍半萜類化合物"],
+                science: "其揮發油具抗菌及抗氧化活性，銀灰葉面與表皮絨毛結構有助減少水分散失。",
+                culture: "葉色銀灰如晨霧覆蓋，常作庭園觀葉植物，象徵清雅與堅韌。",
+                tags: ["解表", "觀賞"],
+                mechanismSimple: "揮發油好似『呼吸道嘅清道夫』，抑制細菌生長，淨化呼吸道。",
+                mechanismDetail: "朝霧草所含嘅揮發油主要係1,8-桉葉素（1,8-Cineole）同樟腦（Camphor）。1,8-桉葉素能抑制呼吸道病原菌如肺炎鏈球菌同流感嗜血桿菌嘅生長。佢仲能促進呼吸道纖毛運動，加速黏液排出，淨化呼吸道。樟腦則具有祛痰同鎮咳作用，能刺激呼吸道黏膜，促進分泌，稀釋痰液。",
+                research: "揮發油具抗菌及抗氧化活性；銀灰葉面與表皮絨毛結構有助減少水分散失。",
+                caution: "孕婦慎用；過敏體質者初次使用宜少量。"
+            },
+            {
+                id: 38,
+                name: "枇杷",
+                latin: "Eriobotrya japonica",
+                image: "images/枇杷.jpeg",
+                parts: "葉、果實",
+                nature: "苦，涼",
+                meridian: "歸肺、胃經",
+                effects: ["清肺止咳", "降逆止嘔", "清熱生津"],
+                compounds: ["三萜類（Triterpenes）", "黃酮類", "多酚類"],
+                science: "其三萜類成分與鎮咳及抗炎作用研究相關。",
+                culture: "果實甘甜，自古入食療與枇杷膏製作，屬「藥食同源」代表果樹之一。",
+                tags: ["藥食同源", "止咳"],
+                mechanismSimple: "三萜類好似『咳嗽開關』，抑制咳嗽中樞，減少咳嗽反射；同時減輕呼吸道炎症。",
+                mechanismDetail: "枇杷所含嘅三萜類主要係熊果酸（Ursolic acid）同齊墩果酸（Oleanolic acid）。佢哋能與腦幹嘅咳嗽中樞結合，抑制咳嗽反射嘅傳出。此外，佢哋能抑制炎症介質如一氧化氮（NO）、前列腺素E2（PGE2）同腫瘤壞死因子-α（TNF-α）嘅產生，減輕呼吸道炎症。枇杷葉仲含有苦杏仁苷（Amygdalin），具有鎮咳作用。",
+                research: "研究證實：熊果酸同總三萜酸係止咳抗炎嘅主要成分；枇杷膏係傳統止咳良方。",
+                caution: "枇杷核含微量氰化物，不宜食用；風寒咳嗽者慎用。"
+            },
+            {
+                id: 39,
+                name: "落新婦",
+                latin: "Astilbe chinensis",
+                image: "images/落新婦.jpeg",
+                parts: "根、全草",
+                nature: "苦，寒",
+                meridian: "歸肺、腎經",
+                effects: ["清熱解毒", "涼血止血", "消腫止痛"],
+                compounds: ["黃酮類", "多酚類化合物"],
+                science: "其多酚類具抗氧化及抗炎活性研究價值。",
+                culture: "花序如羽狀雲霧，姿態柔美，常作觀賞植物，象徵溫婉與堅韌。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "多酚類好似『抗氧化嘅衛士』，中和自由基，保護細胞。",
+                mechanismDetail: "落新婦所含嘅多酚類主要係黃酮醇同酚酸類。佢哋能通過氫原子轉移（HAT）或單電子轉移（SET）機制，將自由基轉化為穩定嘅分子。此外，多酚類能螯合金屬離子（如鐵、銅），阻止佢哋催化氧化反應。落新婦仲含有單寧，能收斂止血，促進傷口癒合。",
+                research: "多酚類具抗氧化及抗炎活性研究價值。",
+                caution: "孕婦慎用；月經過多者慎用。"
+            },
+            {
+                id: 40,
+                name: "觀音竹",
+                latin: "Dracaena sanderiana",
+                image: "images/觀音竹.jpeg",
+                parts: "莖、葉",
+                nature: "甘，涼",
+                meridian: "",
+                effects: ["清熱解毒", "利水消腫", "生津止渴"],
+                compounds: ["皂苷類", "多酚類化合物"],
+                science: "其葉片具一定空氣淨化能力研究價值，與室內揮發性有機物吸附相關。",
+                culture: "常作室內觀賞植物，象徵平安與吉祥，與觀音慈悲形象相關。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "皂苷類好似『空氣嘅淨化劑』，吸附室內有害氣體。",
+                mechanismDetail: "觀音竹所含嘅皂苷類化合物具有親水性糖鏈同親脂性皂苷元。呢種雙親性結構令佢哋能吸附空氣中嘅揮發性有機化合物（VOCs），如甲醛、苯等。此外，觀音竹嘅葉片表面具有微小嘅氣孔，能吸收二氧化碳同釋放氧氣，改善室內空氣質量。",
+                research: "葉片具空氣淨化能力研究價值，與室內揮發性有機物吸附相關。",
+                caution: "一般安全；寵物誤食可能引起不適。"
+            },
+            {
+                id: 41,
+                name: "竹",
+                latin: "Bambusa vulgaris",
+                image: "images/竹.jpeg",
+                parts: "葉、竹茹（莖內層）、竹瀝",
+                nature: "甘，寒",
+                meridian: "歸肺、胃經",
+                effects: ["清熱化痰", "除煩止嘔", "清心降火"],
+                compounds: ["多酚類", "矽質成分（Silica）", "黃酮類"],
+                science: "其多酚類具抗氧化活性，竹纖維結構與高強度材料研究相關。",
+                culture: "四君子之一，象徵正直與節操，自古為文人風骨之代表。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "多酚類好似『炎症嘅滅火器』，抑制炎症反應；矽質強化骨骼同結締組織。",
+                mechanismDetail: "竹所含嘅多酚類主要係綠原兒茶素（Epicatechin）同綠原兒茶素沒食子酸酯（Epicatechin gallate）。佢哋能抑制炎症介質嘅產生，減輕炎症反應。竹所含嘅矽質（Silica）係二氧化矽（SiO₂）嘅形式，能促進膠原蛋白合成，強化骨骼、牙齒同結締組織。此外，竹茹含有多糖類，能保護胃黏膜，抑制胃酸分泌。",
+                research: "多酚類具抗氧化活性；竹纖維結構與高強度材料研究相關。",
+                caution: "竹茹、竹瀝性寒，脾胃虛寒者慎用。"
+            },
+            {
+                id: 42,
+                name: "金邊虎尾蘭",
+                latin: "Sansevieria trifasciata",
+                image: "images/金邊虎尾蘭.jpeg",
+                parts: "葉",
+                nature: "苦，涼",
+                meridian: "（中醫典籍記載較少，多作觀賞及民間應用）",
+                effects: ["清熱解毒", "消腫止痛", "止咳平喘"],
+                compounds: ["皂苷類（Saponins）", "多酚類"],
+                science: "其葉片具空氣淨化能力研究價值，與揮發性有機物吸附相關。",
+                culture: "葉形挺拔如劍，象徵堅毅與守護，常作室內觀賞植物。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "皂苷類好似『空氣嘅淨化劑』，吸附室內有害氣體。",
+                mechanismDetail: "金邊虎尾蘭所含嘅皂苷類化合物具有雙親性結構，能吸附空氣中嘅揮發性有機化合物（VOCs）。此外，虎尾蘭嘅葉片具有特殊嘅氣孔結構，能喺夜間開放，吸收二氧化碳同釋放氧氣，改善室內空氣質量。虎尾蘭仲被證實能吸收空氣中嘅甲醛、苯、二甲苯等有害物質。",
+                research: "葉片具空氣淨化能力研究價值，與揮發性有機物吸附相關。",
+                caution: "一般安全；寵物誤食可能引起不適。"
+            },
+            {
+                id: 43,
+                name: "黃金虎尾蘭",
+                latin: "Sansevieria trifasciata 'Golden'",
+                image: "images/黃金虎尾蘭.jpeg",
+                parts: "葉",
+                nature: "苦，涼",
+                meridian: "",
+                effects: ["清熱解毒", "消腫止痛", "止咳平喘"],
+                compounds: ["皂苷類（Saponins）", "多酚類"],
+                science: "其葉片具空氣淨化能力研究價值，與揮發性有機物吸附相關。",
+                culture: "葉形挺拔如劍，象徵堅毅與守護，常作室內觀賞植物。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "皂苷類好似『空氣嘅淨化劑』，吸附室內有害氣體。",
+                mechanismDetail: "黃金虎尾蘭所含嘅皂苷類化合物具有雙親性結構，能吸附空氣中嘅揮發性有機化合物（VOCs）。同金邊虎尾蘭一樣，佢嘅葉片具有特殊嘅氣孔結構，能喺夜間進行景天酸代謝（CAM），吸收二氧化碳同釋放氧氣，改善室內空氣質量。",
+                research: "葉片具空氣淨化能力研究價值，與揮發性有機物吸附相關。",
+                caution: "一般安全；寵物誤食可能引起不適。"
+            },
+            {
+                id: 44,
+                name: "月光虎尾蘭",
+                latin: "Sansevieria trifasciata 'Moonshine'",
+                image: "images/月光虎尾蘭.jpeg",
+                parts: "葉",
+                nature: "苦，涼",
+                meridian: "",
+                effects: ["清熱解毒", "消腫止痛", "止咳平喘"],
+                compounds: ["皂苷類（Saponins）", "多酚類"],
+                science: "其葉片具空氣淨化能力研究價值，與揮發性有機物吸附相關。",
+                culture: "葉色銀綠如月光，象徵寧靜與守護，常作室內觀賞植物。",
+                tags: ["清熱", "觀賞"],
+                mechanismSimple: "皂苷類好似『空氣嘅淨化劑』，吸附室內有害氣體。",
+                mechanismDetail: "月光虎尾蘭所含嘅皂苷類化合物具有雙親性結構，能吸附空氣中嘅揮發性有機化合物（VOCs）。佢嘅銀綠色葉片含有較少嘅葉綠素，但氣孔結構同其他虎尾蘭相似，能進行景天酸代謝（CAM），喺夜間吸收二氧化碳同釋放氧氣。",
+                research: "葉片具空氣淨化能力研究價值，與揮發性有機物吸附相關。",
+                caution: "一般安全；寵物誤食可能引起不適。"
+            },
+            {
+                id: 45,
+                name: "米仔蘭",
+                latin: "Aglaia odorata",
+                image: "images/米仔蘭.jpeg",
+                parts: "花、葉",
+                nature: "辛，溫",
+                meridian: "",
+                effects: ["行氣止痛", "疏風解鬱", "清香醒神"],
+                compounds: ["揮發油", "黃酮類化合物"],
+                science: "其揮發油為主要芳香來源，具抗氧化及舒緩作用研究價值。",
+                culture: "花細如米，香氣清雅，常作庭園觀賞與香料植物，象徵清新與典雅。",
+                tags: ["行氣", "觀賞"],
+                mechanismSimple: "揮發油好似『氣機嘅疏通劑』，促進氣血運行，消除鬱悶。",
+                mechanismDetail: "米仔蘭所含嘅揮發油主要係芳樟醇（Linalool）同香葉醇（Geraniol）。芳樟醇能抑制平滑肌細胞內鈣離子（Ca²⁺）嘅內流，放鬆平滑肌，促進氣血運行。香葉醇則具有鎮靜作用，能減輕焦慮同緊張。此外，米仔蘭揮發油能刺激腸胃黏膜，促進消化液分泌，增強消化能力，消除脹滿。",
+                research: "揮發油為主要芳香來源，具抗氧化及舒緩作用研究價值。",
+                caution: "孕婦慎用；過敏體質者初次使用宜少量。"
+            },
+            {
+                id: 46,
+                name: "瑞香",
+                latin: "Daphne odora",
+                image: "images/瑞香.jpeg",
+                parts: "根、樹皮",
+                nature: "辛，溫",
+                meridian: "歸肝、脾經",
+                effects: ["祛風止痛", "活血散瘀", "消腫解毒"],
+                compounds: ["香豆素類（Coumarins）", "揮發油"],
+                science: "其香豆素類成分具抗炎活性，但全株含毒性成分，需謹慎使用。",
+                culture: "花香濃郁，常於早春開花，象徵吉祥與迎春報喜。",
+                tags: ["活血", "觀賞"],
+                mechanismSimple: "香豆素類好似『血液嘅疏通劑』，促進血液循環，消除瘀滯。",
+                mechanismDetail: "瑞香所含嘅香豆素類主要係瑞香素（Daphnetin）同瑞香苷（Daphnin）。佢哋能抑制血小板活化因子（PAF）嘅活性，減少血小板聚集，從而降低血液黏稠度，促進血液循環。此外，香豆素類能擴張血管，改善微循環，消除局部瘀血同水腫。但係，瑞香全株含有毒性成分，需謹慎使用。",
+                research: "香豆素類成分具抗炎活性，但全株含毒性成分，需謹慎使用。",
+                caution: "全株有毒，需謹慎使用；孕婦忌用；不可內服。"
+            },
+            {
+                id: 47,
+                name: "斑葉薄葉海桐",
+                latin: "Pittosporum tobira 'Variegata'",
+                image: "images/斑葉薄葉海桐.jpeg",
+                parts: "葉、樹皮",
+                nature: "辛，溫",
+                meridian: "（中醫典籍記載較少，多見於民間應用）",
+                effects: ["祛風除濕", "活血止痛", "消腫解毒"],
+                compounds: ["揮發油", "三萜類化合物"],
+                science: "其揮發油具抗菌活性，葉片斑紋與葉綠素分布差異有關。",
+                culture: "常作庭園綠籬植物，葉色斑駁雅致，象徵堅韌與守護。",
+                tags: ["活血", "觀賞"],
+                mechanismSimple: "揮發油好似『皮膚嘅舒緩劑』，抑制真菌生長，減輕瘙癢。",
+                mechanismDetail: "斑葉薄葉海桐所含嘅揮發油主要係萜類化合物。佢哋能破壞真菌細胞膜嘅完整性，抑制其生長。此外，揮發油具有抗炎作用，能減輕皮膚炎症反應，減輕瘙癢同紅腫。斑葉薄葉海桐嘅斑葉係由於葉綠素分布不均造成，唔影響其藥用價值。",
+                research: "揮發油具抗菌活性；葉片斑紋與葉綠素分布差異有關。",
+                caution: "孕婦慎用；過敏體質者外用宜稀釋。"
+            },
+            {
+                id: 48,
+                name: "小黃菊",
+                latin: "Chrysanthemum indicum",
+                image: "images/小黃菊.jpeg",
+                parts: "花",
+                nature: "苦，辛，微寒",
+                meridian: "歸肺、肝經",
+                effects: ["清熱解毒", "疏風散熱", "清肝明目"],
+                compounds: ["黃酮類", "揮發油", "多酚類"],
+                science: "其黃酮類具抗氧化及抗炎活性，與護眼及清熱研究相關。",
+                culture: "菊花自古為高潔象徵，常入茶飲與食療，屬「藥食同源」代表花卉之一。",
+                tags: ["藥食同源", "清熱"],
+                mechanismSimple: "黃酮類好似『眼睛嘅保護傘』，保護視網膜，減輕光損傷。",
+                mechanismDetail: "小黃菊所含嘅黃酮類主要係木犀草素（Luteolin）同芹菜素（Apigenin）。佢哋能吸收藍光，減少藍光對視網膜嘅光化學損傷。此外，黃酮類能促進視網膜中視紫紅質嘅再生，改善夜間視力。佢仲能抑制炎症介質嘅產生，減輕眼部炎症，如結膜炎同瞼緣炎。",
+                research: "黃酮類具抗氧化及抗炎活性，與護眼及清熱研究相關。",
+                caution: "一般安全；過敏體質者初次使用宜少量。"
+            },
+            {
+                id: 49,
+                name: "桔梗",
+                latin: "Platycodon grandiflorus",
+                image: "images/桔梗.jpeg",
+                parts: "根",
+                nature: "苦，辛，平",
+                meridian: "歸肺經",
+                effects: ["宣肺利咽", "祛痰止咳", "排膿消腫"],
+                compounds: ["桔梗皂苷（Platycodin）", "三萜類皂苷"],
+                science: "其皂苷類具抗炎及促進呼吸道分泌物排出之研究價值。",
+                culture: "花形似氣球，常作觀賞植物，亦為中醫治咽喉疾病常用藥材之一。",
+                tags: ["止咳", "觀賞"],
+                mechanismSimple: "皂苷類好似『痰液嘅稀釋劑』，促進呼吸道分泌物排出，稀釋痰液。",
+                mechanismDetail: "桔梗皂苷（Platycodin）係三萜類皂苷，能刺激胃黏膜同咽喉黏膜，反射性地增加呼吸道黏膜嘅分泌，稀釋痰液，促進排出。此外，桔梗皂苷能抑制咳嗽中樞，發揮鎮咳作用。佢仲具有抗炎作用，能減輕呼吸道炎症。桔梗皂苷喺腸道內被分解，失去溶血作用，因此口服安全。",
+                research: "皂苷類具抗炎及促進呼吸道分泌物排出之研究價值；花形似氣球，常作觀賞植物。",
+                caution: "孕婦慎用；胃潰瘍患者不宜大量服用（皂苷可能刺激胃腸）。"
+            }
+        ];
+
+        // 化學結構圖對照表
+        const compoundStructures = {
+            "迷迭香酸": "compounds/迷迭香酸.png",
+            "Rosmarinic acid": "compounds/迷迭香酸.png",
+            "黃酮類": "compounds/黃酮類.png",
+            "多酚類": "compounds/多酚類.png",
+            "芸香苷": "compounds/芸香苷.png",
+            "Rutin": "compounds/芸香苷.png",
+            "雙萜類": "compounds/雙萜類.png",
+            "Diterpenes": "compounds/雙萜類.png",
+            "黃酮類化合物": "compounds/黃酮類.png",
+            "多酚類化合物": "compounds/多酚類.png",
+            "小檗鹼": "compounds/小檗鹼.png",
+            "Berberine": "compounds/小檗鹼.png",
+            "柚皮苷": "compounds/柚皮苷.png",
+            "Naringin": "compounds/柚皮苷.png",
+            "木脂素類": "compounds/木脂素類.png",
+            "Phyllanthin": "compounds/木脂素類.png",
+            "皂苷類": "compounds/皂苷類.png",
+            "Saponins": "compounds/皂苷類.png",
+            "三萜類化合物": "compounds/三萜類.png",
+            "多醣類": "compounds/多醣類.png",
+            "Polysaccharides": "compounds/多醣類.png",
+            "石斛鹼": "compounds/石斛鹼.png",
+            "Alkaloids": "compounds/生物鹼類.png",
+            "生物鹼類": "compounds/生物鹼類.png",
+            "檸檬烯": "compounds/檸檬烯.png",
+            "Limonene": "compounds/檸檬烯.png",
+            "紫蘇醛": "compounds/紫蘇醛.png",
+            "Perillaldehyde": "compounds/紫蘇醛.png",
+            "木瓜酵素": "compounds/木瓜酵素.png",
+            "Papain": "compounds/木瓜酵素.png",
+            "維他命C": "compounds/維他命C.png",
+            "Ascorbic acid": "compounds/維他命C.png",
+            "百里香酚": "compounds/百里香酚.png",
+            "Thymol": "compounds/百里香酚.png",
+            "芳樟醇": "compounds/芳樟醇.png",
+            "Linalool": "compounds/芳樟醇.png",
+            "薄荷醇": "compounds/薄荷醇.png",
+            "Menthol": "compounds/薄荷醇.png",
+            "檸檬醛": "compounds/檸檬醛.png",
+            "Citral": "compounds/檸檬醛.png",
+            "Cineole": "compounds/Cineole.png",
+            "Carvacrol": "compounds/Carvacrol.png",
+            "桔梗皂苷": "compounds/桔梗皂苷.png",
+            "Platycodin": "compounds/桔梗皂苷.png",
+            "檸檬酸": "compounds/檸檬酸.png",
+            "Citric acid": "compounds/檸檬酸.png",
+            "油酸": "compounds/油酸.png",
+            "Oleic acid": "compounds/油酸.png",
+            "維他命E": "compounds/維他命E.png",
+            "花青素": "compounds/花青素.png",
+            "Anthocyanins": "compounds/花青素.png",
+            "鞣質": "compounds/鞣質.png",
+            "Tannins": "compounds/鞣質.png",
+            "香豆素類": "compounds/香豆素類.png",
+            "Coumarins": "compounds/香豆素類.png",
+            "三萜類": "compounds/三萜類.png",
+            "Triterpenes": "compounds/三萜類.png",
+            "倍半萜類": "compounds/倍半萜類.png",
+            "二萜類": "compounds/二萜類.png",
+            "環烯醚萜類": "compounds/環烯醚萜類.png",
+            "Iridoids": "compounds/環烯醚萜類.png"
+        };
+
+        // 獲取結構圖區塊
+        function getStructureSection(compounds) {
+            const structures = [];
+            const seen = new Set();
+            
+            for (const compound of compounds) {
+                const mainName = compound.replace(/[（(].*?[）)]/g, '').trim();
+                const imagePath = compoundStructures[mainName];
+                
+                if (imagePath && !seen.has(imagePath)) {
+                    seen.add(imagePath);
+                    structures.push({
+                        name: compound,
+                        image: imagePath
+                    });
+                }
+            }
+            
+            if (structures.length === 0) return '';
+            
+            return `
+                <div class="info-section structure-section">
+                    <h3>化學結構</h3>
+                    <div class="structure-grid">
+                        ${structures.map(s => `
+                            <div class="structure-item">
+                                <img src="${s.image}" alt="${s.name}" loading="lazy" onerror="this.style.display='none';">
+                                <div class="structure-name">${s.name}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染草藥卡片
+        function renderHerbs(herbsToRender = herbs) {
+            const grid = document.getElementById('herbGrid');
+            grid.innerHTML = herbsToRender.map((herb, index) => {
+                // 檢查圖片是否存在（根據實際檔案）
+                const hasImage = herb.image && !herb.image.includes('placeholder');
+                return `
+                <div class="herb-card fade-in" style="animation-delay: ${index * 0.05}s" onclick="openModal(${herb.id})">
+                    <div class="herb-image">
+                        ${hasImage ? 
+                            `<img src="${herb.image}" alt="${herb.name}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-placeholder\'>${herb.name}</div>';">` : 
+                            `<div class="img-placeholder">${herb.name}</div>`
+                        }
+                    </div>
+                    <div class="herb-content">
+                        <div class="herb-latin">${herb.latin}</div>
+                        <h3 class="herb-name">${herb.name}</h3>
+                        <div class="herb-tags">
+                            ${herb.effects.slice(0, 3).map(e => `<span class="herb-tag">${e}</span>`).join('')}
+                        </div>
+                        <p class="herb-brief">${herb.culture}</p>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // 開啟模態框
+        function openModal(herbId) {
+            const herb = herbs.find(h => h.id === herbId);
+            if (!herb) return;
+
+            const modal = document.getElementById('herbModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="modal-header">
+                    <img src="${herb.image || ''}" alt="${herb.name}" loading="lazy" 
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                    >
+                    <div class="modal-placeholder" style="display:none;min-height:400px;align-items:center;justify-content:center;background:linear-gradient(135deg, var(--paper) 0%, var(--paper-dark) 100%);color:var(--ink-light);">
+                        <div style="text-align:center">
+                            <div style="font-size:3rem;opacity:0.3;margin-bottom:1rem">❖</div>
+                            <div>${herb.name}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-title">
+                    <div class="latin">${herb.latin}</div>
+                    <h2>${herb.name}</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="info-section">
+                        <h3>基本資訊</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>藥用部位</label>
+                                <p>${herb.parts}</p>
+                            </div>
+                            <div class="info-item">
+                                <label>性味</label>
+                                <p>${herb.nature}</p>
+                            </div>
+                            ${herb.meridian ? `
+                            <div class="info-item">
+                                <label>歸經</label>
+                                <p>${herb.meridian}</p>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>主要功效</h3>
+                        <ul class="info-list">
+                            ${herb.effects.map(e => `<li>${e}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>主要成分</h3>
+                        <div class="compound-list">
+                            ${herb.compounds.map(c => `<span class="compound-tag">${c}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    ${getStructureSection(herb.compounds)}
+
+                    ${herb.mechanismSimple ? `
+                    <div class="info-section">
+                        <h3>藥理機制</h3>
+                        <div class="culture-box">
+                            <p><strong>簡單理解：</strong>${herb.mechanismSimple}</p>
+                            ${herb.mechanismDetail ? `
+                            <div class="detail-toggle" onclick="this.nextElementSibling.classList.toggle('expanded'); this.querySelector('.toggle-icon').classList.toggle('rotated');">
+                                <span class="toggle-text">查看詳細科學解釋</span>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="detail-content">
+                                <p><strong>詳細解釋：</strong>${herb.mechanismDetail}</p>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    ` : `
+                    <div class="info-section">
+                        <h3>藥理機制</h3>
+                        <div class="culture-box">
+                            <p style="color: var(--ink-light); font-style: italic;">資料整理中，敬請期待...</p>
+                        </div>
+                    </div>
+                    `}
+
+                    ${herb.research ? `
+                    <div class="info-section">
+                        <h3>現代研究</h3>
+                        <div class="culture-box">
+                            <p>${herb.research}</p>
+                        </div>
+                    </div>
+                    ` : `
+                    <div class="info-section">
+                        <h3>現代研究</h3>
+                        <div class="culture-box">
+                            <p style="color: var(--ink-light); font-style: italic;">資料整理中，敬請期待...</p>
+                        </div>
+                    </div>
+                    `}
+
+                    ${herb.caution ? `
+                    <div class="info-section">
+                        <h3>使用注意</h3>
+                        <div class="culture-box" style="border-left-color: var(--terracotta);">
+                            <p>${herb.caution}</p>
+                        </div>
+                    </div>
+                    ` : `
+                    <div class="info-section">
+                        <h3>使用注意</h3>
+                        <div class="culture-box" style="border-left-color: var(--terracotta);">
+                            <p style="color: var(--ink-light); font-style: italic;">資料整理中，敬請期待...</p>
+                        </div>
+                    </div>
+                    `}
+
+                    <div class="info-section">
+                        <h3>科學延伸</h3>
+                        <div class="culture-box">
+                            <p>${herb.science}</p>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>文化延伸</h3>
+                        <div class="culture-box">
+                            <p>${herb.culture}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 關閉模態框
+        function closeModal() {
+            const modal = document.getElementById('herbModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 搜尋功能
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = herbs.filter(herb => 
+                herb.name.includes(query) ||
+                herb.latin.toLowerCase().includes(query) ||
+                herb.effects.some(effect => effect.includes(query)) ||
+                herb.compounds.some(compound => compound.toLowerCase().includes(query))
+            );
+            renderHerbs(filtered);
+        });
+
+        // 篩選標籤
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+
+                const filter = tag.dataset.filter;
+                if (filter === 'all') {
+                    renderHerbs(herbs);
+                } else {
+                    const filtered = herbs.filter(herb => 
+                        herb.tags.some(tag => tag.includes(filter)) ||
+                        herb.effects.some(effect => effect.includes(filter))
+                    );
+                    renderHerbs(filtered);
+                }
+            });
+        });
+
+        // 點擊模態框外部關閉
+        document.getElementById('herbModal').addEventListener('click', (e) => {
+            if (e.target.id === 'herbModal') {
+                closeModal();
+            }
+        });
+
+        // ESC 鍵關閉
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // 平滑滾動
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // 初始化
+        renderHerbs();
+    </script>
+</body>
+</html>
